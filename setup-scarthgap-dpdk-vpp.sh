@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-set -euo pipefail
+# NOTE: no `-u`: sourcing oe-init-build-env references unset vars (BBSERVER...).
+set -eo pipefail
 
 DIR="${DIR:-build}"
 MACHINE="${MACHINE:-cv64a6-zcu111}"
@@ -30,6 +31,10 @@ HOSTTOOLS_NONFATAL:append = " ssh"
 # append targets the original honister/OpenHW 5.10 kernel and becomes a
 # dangling append on scarthgap, so mask it for the DPDK/VPP package build pass.
 BBMASK:append = "|.*/meta-cva6-yocto/recipes-kernel/linux/linux-yocto_5.10.bbappend"
+
+# scarthgap meta-dpdk provides 23.11.5 and 22.11.11 (RISC-V supported since
+# DPDK 22.07); honister's 20.11.1 is not present here. Pin the newest available.
+PREFERRED_VERSION_dpdk = "23.11.5"
 
 # Keep the first pass narrow. Add image packages only after dpdk/vpp parse and
 # compile as standalone recipes.
