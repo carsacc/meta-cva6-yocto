@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<manifest>
+  <remote name="openembedded" fetch="https://github.com/openembedded/" />
+  <remote name="riscv" fetch="https://github.com/riscv/" />
+  <remote name="openhwgroup" fetch="https://github.com/openhwgroup/" />
+  <remote name="yoctoproject" fetch="https://git.yoctoproject.org/" />
+  <remote name="skbuff" fetch="https://github.com/skbuff-ru/" />
+  <default remote="openembedded" revision="master" />
+
+  <project name="openembedded-core" remote="openembedded" path="openembedded-core" revision="ece80784b493c8b7493478fa2ba0dc1d6d80aa79" />
+  <project name="bitbake" remote="openembedded" path="openembedded-core/bitbake" revision="2.8" />
+  <project name="meta-openembedded" remote="openembedded" path="meta-openembedded" revision="d8cc4e44001c7257273d290ce8c4496e93d32841" />
+  <project name="meta-riscv" remote="riscv" path="meta-riscv" revision="76727db91108f53afc8a5b72651167c4446b5fcb" />
+  <project name="meta-dpdk" remote="yoctoproject" path="meta-dpdk" revision="3984c38957033d2085df7ad492c9c72f3bcf1177" />
+  <project name="meta-vpp" remote="skbuff" path="meta-vpp" revision="ec482adb7517903a9f7acb1669807dc9d17d9c59" />
+  <project name="meta-cva6-yocto" remote="openhwgroup" path="meta-cva6-yocto" revision="main" />
+</manifest>
