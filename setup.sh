@@ -41,6 +41,7 @@ bitbake-layers add-layer ../meta-openembedded/meta-python
 bitbake-layers add-layer ../meta-openembedded/meta-multimedia
 bitbake-layers add-layer ../meta-openembedded/meta-networking
 bitbake-layers add-layer ../meta-riscv
+bitbake-layers add-layer ../meta-dpdk
 bitbake-layers add-layer ../meta-cva6-yocto
 
 # fix the configuration
@@ -97,4 +98,3 @@ for i in ../meta-cva6-yocto/patch/*.patch; do patch -p1 -N < "$i"; done
 # start build
 #echo "Starting build"
 # bitbake $BITBAKEIMAGE
-
